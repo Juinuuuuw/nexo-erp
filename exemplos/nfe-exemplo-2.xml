@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- XML didático para testar a importação. Não é um documento fiscal válido. -->
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFeEXEMPLO202611300002">
+      <ide><nNF>1002</nNF></ide>
+      <emit><xNome>Distribuidora Horizonte Ltda.</xNome></emit>
+      <det nItem="1">
+        <prod>
+          <cProd>CAF-001</cProd>
+          <xProd>Café Especial 250g</xProd>
+          <uCom>CX</uCom>
+          <qCom>5.0000</qCom>
+          <vUnCom>58.00</vUnCom>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>BOL-003</cProd>
+          <xProd>Bolo de Chocolate 500g</xProd>
+          <uCom>UN</uCom>
+          <qCom>8.0000</qCom>
+          <vUnCom>18.75</vUnCom>
+        </prod>
+      </det>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- XML didático para testar a importação. Não é um documento fiscal válido. -->
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFeEXEMPLO202611300001">
+      <ide><nNF>1001</nNF></ide>
+      <emit><xNome>Fornecedor Exemplo Ltda.</xNome></emit>
+      <det nItem="1">
+        <prod>
+          <cProd>CAF-001</cProd>
+          <xProd>Café Especial 250g</xProd>
+          <uCom>CX</uCom>
+          <qCom>24.0000</qCom>
+          <vUnCom>29.90</vUnCom>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>CHA-002</cProd>
+          <xProd>Chá Verde 100g</xProd>
+          <uCom>UN</uCom>
+          <qCom>12.0000</qCom>
+          <vUnCom>18.50</vUnCom>
+        </prod>
+      </det>
+    </infNFe>
+  </NFe>
+</nfeProc>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- XML didático para testar a importação. Não é um documento fiscal válido. -->
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFeEXEMPLO202611300005">
+      <ide><nNF>1005</nNF></ide>
+      <emit><xNome>Papelaria &amp; Suprimentos Alfa S.A.</xNome></emit>
+      <det nItem="1">
+        <prod>
+          <cProd>CAD-008</cProd>
+          <xProd>Caderno Universitário 10 Matérias</xProd>
+          <uCom>CX</uCom>
+          <qCom>5.0000</qCom>
+          <vUnCom>140.00</vUnCom>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>CAN-009</cProd>
+          <xProd>Caixa Caneta Esferográfica Azul</xProd>
+          <uCom>CX</uCom>
+          <qCom>8.0000</qCom>
+          <vUnCom>45.00</vUnCom>
+        </prod>
+      </det>
+    </infNFe>
+  </NFe>
+</nfeProc>

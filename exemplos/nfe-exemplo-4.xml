@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- XML didático para testar a importação. Não é um documento fiscal válido. -->
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFeEXEMPLO202611300004">
+      <ide><nNF>1004</nNF></ide>
+      <emit><xNome>Laticínios Vale Verde Ltda.</xNome></emit>
+      <det nItem="1">
+        <prod>
+          <cProd>LEI-006</cProd>
+          <xProd>Leite Integral 1L</xProd>
+          <uCom>CX</uCom>
+          <qCom>10.0000</qCom>
+          <vUnCom>66.00</vUnCom>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>MAN-007</cProd>
+          <xProd>Manteiga com Sal 200g</xProd>
+          <uCom>UN</uCom>
+          <qCom>20.0000</qCom>
+          <vUnCom>14.90</vUnCom>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>CAF-001</cProd>
+          <xProd>Café Especial 250g</xProd>
+          <uCom>CX</uCom>
+          <qCom>3.0000</qCom>
+          <vUnCom>59.80</vUnCom>
+        </prod>
+      </det>
+    </infNFe>
+  </NFe>
+</nfeProc>
