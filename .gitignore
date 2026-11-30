@@ -1,0 +1,8 @@
+target/
+data/
+.tools/
+.idea/
+*.iml
+Diagrama_*.png
+Roteiro_Apresentacao_POO_Estoque.pdf
+Prompt_Canva_Slides_POO.txt
