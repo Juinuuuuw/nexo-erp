@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <title>Nexo — Gestão de estoque</title>
+  <link rel="stylesheet" href="/styles.css?v=4">
+  <script src="/app.js?v=4" defer></script>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4V7Z"/><path d="m3 7 9 4 9-4M12 11v10"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M6 16V9m6 7V4m6 12v-5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l11-11a2.1 2.1 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3ZM12 9v5m0 3h.01"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-barcode" viewBox="0 0 24 24"><path d="M3 5v14M6 5v14M9 5v14M13 5v14M16 5v14M19 5v14M21 5v14" stroke-width="1.7"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark"><span></span><span></span><span></span><span></span></div><span>nexo<span class="brand-dot">.</span></span></div>
+      <nav class="side-nav" aria-label="Navegação principal">
+        <div class="nav-group">
+          <div class="nav-group-label">Painel</div>
+          <button class="nav-item active" data-view="overview"><svg><use href="#i-grid"/></svg><span>Visão geral</span></button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Catálogo &amp; Estoque</div>
+          <button class="nav-item" data-view="products"><svg><use href="#i-box"/></svg><span>Produtos</span></button>
+          <button class="nav-item" data-view="query"><svg><use href="#i-search"/></svg><span>Consultas</span></button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Operações</div>
+          <button class="nav-item" data-view="entry"><svg><use href="#i-plus"/></svg><span>Entrada por NF-e</span></button>
+          <button class="nav-item" data-view="invoices"><svg><use href="#i-doc"/></svg><span>Notas fiscais</span></button>
+          <button class="nav-item" data-view="sales"><svg><use href="#i-arrow"/></svg><span>PDV</span></button>
+          <button class="nav-item" data-view="history"><svg><use href="#i-chart"/></svg><span>Movimentações</span></button>
+        </div>
+
+        <div class="nav-group admin-only" hidden>
+          <div class="nav-group-label">Administração</div>
+          <button class="nav-item" data-view="users"><svg><use href="#i-grid"/></svg><span>Grupos e usuários</span></button>
+        </div>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="profile"><div class="avatar" id="userAvatar">N</div><div><strong id="userName">Meu estoque</strong><small id="userRole">Área de trabalho</small></div><button class="profile-exit" id="logoutButton" title="Sair da conta" aria-label="Sair da conta">↗</button></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><button class="mobile-menu" id="menuButton" aria-label="Abrir menu"><svg><use href="#i-menu"/></svg></button><span class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbCurrent">Visão geral</strong></span><div class="topbar-group"><span>GRUPO</span><select id="groupSelect" aria-label="Grupo de trabalho"></select></div></header>
+
+      <section class="view active" id="view-overview">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PAINEL DE CONTROLE</div><h1>Seu estoque, <em>em ordem.</em></h1><p>Uma visão simples do que importa para o seu negócio.</p></div><button class="button button-dark" data-action="new"><svg><use href="#i-plus"/></svg> Novo produto</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Produtos cadastrados</span><div class="stat-icon purple"><svg><use href="#i-box"/></svg></div></div><strong id="statProducts">0</strong><div class="stat-foot">itens no catálogo</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Unidades disponíveis</span><div class="stat-icon green"><svg><use href="#i-grid"/></svg></div></div><strong id="statUnits">0</strong><div class="stat-foot">em todo o estoque</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Precisam de atenção</span><div class="stat-icon orange"><svg><use href="#i-alert"/></svg></div></div><strong id="statLow">0</strong><div class="stat-foot">no mínimo ou abaixo</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Valor em estoque</span><div class="stat-icon blue"><svg><use href="#i-chart"/></svg></div></div><strong id="statValue">R$ 0,00</strong><div class="stat-foot">preço × quantidade</div></article>
+        </div>
+        <div class="section-row"><div><h2>Produtos recentes</h2><p>Os últimos itens adicionados ao catálogo.</p></div><button class="text-link" data-view="products">Ver todos <svg><use href="#i-arrow"/></svg></button></div>
+        <div class="panel table-panel" id="recentPanel"><div class="table-wrap"><table><thead><tr><th>PRODUTO</th><th>CATEGORIA</th><th>QUANTIDADE</th><th>PREÇO</th><th>STATUS</th></tr></thead><tbody id="recentRows"></tbody></table></div><div class="empty-state" id="recentEmpty" hidden><div class="empty-icon"><svg><use href="#i-box"/></svg></div><h3>Seu catálogo começa aqui</h3><p>Adicione o primeiro produto para acompanhar o estoque.</p><button class="button button-dark" data-action="new"><svg><use href="#i-plus"/></svg> Adicionar produto</button></div></div>
+        <div class="insight-banner"><div class="insight-icon">✳</div><div><strong>Uma decisão mais clara começa com bons dados.</strong><p>Use a consulta para encontrar produtos com poucas unidades.</p></div><button class="banner-link" data-view="query">Abrir consultas <svg><use href="#i-arrow"/></svg></button></div>
+      </section>
+
+      <section class="view" id="view-products">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> CATÁLOGO</div><h1>Seus <em>produtos.</em></h1><p>Cadastre, edite e acompanhe cada item do estoque.</p></div><button class="button button-dark" data-action="new"><svg><use href="#i-plus"/></svg> Novo produto</button></div>
+        <div class="panel products-panel"><div class="panel-toolbar"><div><h2>Todos os produtos</h2><p id="productCount">0 produtos encontrados</p></div><label class="search-field"><svg><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="Buscar nome, ID, SKU ou categoria" aria-label="Buscar produtos"></label></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>PRODUTO / SKU</th><th>CATEGORIA</th><th>QUANTIDADE</th><th>PREÇO</th><th>STATUS</th><th class="actions-col">AÇÕES</th></tr></thead><tbody id="productRows"></tbody></table></div><div class="empty-state" id="productsEmpty" hidden><div class="empty-icon"><svg><use href="#i-search"/></svg></div><h3 id="productsEmptyTitle">Nenhum produto por aqui</h3><p id="productsEmptyText">Cadastre um produto para começar.</p><button class="button button-dark" data-action="new"><svg><use href="#i-plus"/></svg> Novo produto</button></div></div>
+      </section>
+
+      <section class="view" id="view-query">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> CONSULTA AO BANCO</div><h1>Estoque <em>sob controle.</em></h1><p>Encontre produtos com quantidade menor ou igual ao limite desejado.</p></div></div>
+        <div class="query-layout"><div class="panel query-form-panel"><div class="query-mark"><svg><use href="#i-chart"/></svg></div><h2>Consultar estoque baixo</h2><p>Defina o limite de unidades. A consulta busca os produtos diretamente no banco de dados.</p><form id="queryForm"><label for="queryLimit">Quantidade máxima</label><div class="limit-field"><input id="queryLimit" name="limite" type="number" min="0" step="1" value="10" required><span>unidades</span></div><button class="button button-dark button-wide" type="submit"><svg><use href="#i-search"/></svg> Consultar produtos</button></form><div class="query-note"><svg><use href="#i-alert"/></svg><span>Também é possível definir um estoque mínimo individual para cada produto.</span></div></div><div class="query-side"><div class="query-info"><span>COMO FUNCIONA</span><h3>Uma consulta.<br>Mais <em>visibilidade.</em></h3><p>O formulário envia o limite para a API. O Java executa um <code>SELECT</code> com <code>PreparedStatement</code> e devolve o resultado.</p><div class="query-steps"><div><b>01</b><span>Informe o limite</span></div><div><b>02</b><span>Execute a busca</span></div><div><b>03</b><span>Veja os produtos</span></div></div></div></div></div>
+        <div class="section-row query-results-heading"><div><h2>Resultado da consulta</h2><p id="queryResultCount">Informe um limite e clique em consultar.</p></div></div><div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>PRODUTO</th><th>CATEGORIA</th><th>QUANTIDADE</th><th>MÍNIMO</th><th>STATUS</th></tr></thead><tbody id="queryRows"></tbody></table></div><div class="empty-state" id="queryEmpty"><div class="empty-icon"><svg><use href="#i-chart"/></svg></div><h3>Pronto para consultar</h3><p>Escolha uma quantidade máxima no formulário acima.</p></div></div>
+      </section>
+
+      <section class="view" id="view-entry">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ENTRADA POR NF-E</div><h1>Confira. <em>Depois importe.</em></h1><p>Leia os itens do XML, associe produtos e defina a unidade de venda antes de dar entrada.</p></div></div>
+        <div class="workflow-grid"><div class="panel workflow-card"><div class="workflow-number">01 / SELECIONAR ARQUIVO</div><h2>Carregar NF-e</h2><p>O XML é analisado sem alterar o estoque. Você confirma cada item na etapa seguinte.</p><form id="nfeForm"><label class="dropzone" id="dropzone" for="nfeFile"><span class="drop-icon">↥</span><strong id="fileLabel">Arraste o XML aqui ou clique para escolher</strong><small>Arquivo .xml de NF-e, até 2 MB</small><input id="nfeFile" type="file" accept=".xml,text/xml,application/xml" required></label><button class="button button-dark button-wide" id="importButton" type="submit">Ler itens da nota <svg><use href="#i-arrow"/></svg></button></form></div><div class="workflow-aside"><span class="aside-kicker">ENTRADA COM REVISÃO</span><h3>Cada item no<br><em>lugar certo.</em></h3><p>Associe o item a um produto existente ou crie um novo pelo código da nota. Se a compra veio em caixas e a venda é por unidade, informe quantas unidades cada caixa representa.</p><div class="flow-visual"><span>XML</span><b>→</b><span>REVISÃO</span><b>→</b><span>PRODUTOS</span></div><small>A mesma chave de NF-e só pode entrar uma vez por grupo.</small></div></div>
+        <div id="nfeReview" class="nfe-review" hidden><div class="section-row"><div><h2 id="nfeReviewTitle">Itens da NF-e</h2><p id="nfeReviewSubtitle"></p></div><span class="review-count" id="nfeReviewCount"></span></div><div id="nfeItems" class="nfe-items"></div><div class="review-footer"><span>Revise a associação e a conversão de cada item.</span><button id="confirmImport" class="button button-dark">Confirmar entrada <svg><use href="#i-arrow"/></svg></button></div></div>
+        <div id="importResult" class="workflow-result" hidden></div>
+      </section>
+
+      <section class="view" id="view-invoices">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> HISTÓRICO DE ENTRADAS</div><h1>Notas <em>fiscais.</em></h1><p>Consulte todas as NF-e já dadas entrada neste grupo, seus fornecedores e itens recebidos.</p></div><button class="button button-dark" data-view="entry"><svg><use href="#i-plus"/></svg> Nova entrada por NF-e</button></div>
+        <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>NF-E / CHAVE</th><th>FORNECEDOR</th><th>PRODUTOS RECEBIDOS</th><th>ITENS</th><th>UNIDADES</th><th>DATA DA ENTRADA</th></tr></thead><tbody id="invoiceRows"></tbody></table></div><div class="empty-state" id="invoicesEmpty"><div class="empty-icon"><svg><use href="#i-doc"/></svg></div><h3>Nenhuma NF-e importada ainda</h3><p>Importe um arquivo XML para registrar a entrada da nota e atualizar o estoque.</p><button class="button button-dark" data-view="entry"><svg><use href="#i-plus"/></svg> Importar NF-e</button></div></div>
+      </section>
+
+      <section class="view" id="view-sales">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> FRENTE DE CAIXA</div><h1>PDV <em>completo.</em></h1><p>Busque por nome, SKU, ID ou código de barras; monte o carrinho e finalize a venda.</p></div></div>
+        <div class="workflow-grid sales-grid"><div class="panel workflow-card"><div class="workflow-number">01 / PRODUTOS E CARRINHO</div><h2>Nova venda</h2><p>Localize o produto e ajuste as quantidades antes do pagamento.</p><div class="pdv-search"><label for="pdvSearch">Buscar produto</label><input id="pdvSearch" type="search" placeholder="Nome, SKU, ID ou NX-grupo-ID" autocomplete="off"><div id="pdvResults" class="pdv-results"></div></div><div class="cart-list" id="cartList"><div class="cart-empty">O carrinho está vazio.</div></div><div class="cart-total"><span>Subtotal</span><strong id="cartTotal">R$ 0,00</strong></div></div><div class="panel workflow-card checkout-card"><div class="workflow-number">02 / PAGAMENTO</div><h2>Fechar venda</h2><p>A baixa de estoque acontece somente após confirmar o pagamento.</p><div class="stack-form"><label>Desconto (R$)<input id="saleDiscount" type="number" min="0" step="0.01" value="0"></label><label>Forma de pagamento<select id="salePayment"><option value="DINHEIRO">Dinheiro</option><option value="PIX">Pix</option><option value="CARTAO">Cartão</option></select></label><label id="receivedLabel">Valor recebido (R$)<input id="saleReceived" type="number" min="0" step="0.01" placeholder="0,00"></label></div><div class="checkout-summary"><div><span>Subtotal</span><b id="checkoutSubtotal">R$ 0,00</b></div><div><span>Desconto</span><b id="checkoutDiscount">R$ 0,00</b></div><div class="checkout-final"><span>Total a pagar</span><strong id="checkoutTotal">R$ 0,00</strong></div><div id="changeRow"><span>Troco</span><b id="checkoutChange">R$ 0,00</b></div></div><button class="button button-dark button-wide" id="finishSale" type="button">Confirmar venda <svg><use href="#i-arrow"/></svg></button><div id="saleResult" class="workflow-result" hidden></div></div></div>
+      </section>
+
+      <section class="view" id="view-history"><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> RASTREABILIDADE</div><h1>Cada <em>movimento.</em></h1><p>Entradas por NF-e e saídas por vendas ficam registradas aqui.</p></div></div><div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>PRODUTO</th><th>TIPO</th><th>ORIGEM</th><th>REFERÊNCIA</th><th>UNIDADES</th><th>DATA</th></tr></thead><tbody id="historyRows"></tbody></table></div><div class="empty-state" id="historyEmpty"><div class="empty-icon"><svg><use href="#i-chart"/></svg></div><h3>Nenhuma movimentação ainda</h3><p>Importe uma NF-e ou registre uma venda para começar.</p></div></div></section>
+
+      <section class="view" id="view-users"><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ADMINISTRAÇÃO</div><h1>Grupos e <em>pessoas.</em></h1><p>Grupos separam os produtos, notas, vendas e movimentações do workspace.</p></div></div><div class="panel group-panel"><div><div class="workflow-number">GRUPOS DO WORKSPACE</div><h2>Estoques separados</h2><p>Selecione um grupo no topo da página para trabalhar em seu estoque.</p></div><form id="groupForm"><input id="newGroupName" maxlength="100" required placeholder="Nome do novo grupo"><button type="submit" class="button button-dark"><svg><use href="#i-plus"/></svg> Criar grupo</button></form><div id="groupList" class="group-list"></div></div><div class="workflow-grid"><div class="panel workflow-card"><div class="workflow-number">NOVA CONTA</div><h2>Cadastrar usuário</h2><form id="userForm" class="stack-form"><label>Nome<input id="newUserName" maxlength="100" required placeholder="Nome completo"></label><label>E-mail<input id="newUserEmail" type="email" maxlength="150" required placeholder="nome@empresa.com"></label><label>Senha inicial<input id="newUserPassword" type="password" minlength="8" required placeholder="Mínimo de 8 caracteres"></label><label>Grupo<select id="newUserGroup"></select></label><label>Permissão<select id="newUserRole"><option value="OPERADOR">Operador</option><option value="ADMIN">Administrador</option></select></label><button class="button button-dark button-wide" type="submit">Criar conta</button></form></div><div class="panel workflow-card"><div class="workflow-number">ACESSOS</div><h2>Usuários cadastrados</h2><div id="usersList" class="users-list"></div></div></div></section>
+    </main>
+  </div>
+
+  <dialog id="productDialog" class="modal"><form id="productForm" novalidate><div class="modal-head"><div><div class="eyebrow">PRODUTO</div><h2 id="modalTitle">Novo produto</h2></div><button type="button" class="icon-button" id="closeModal" aria-label="Fechar"><svg><use href="#i-close"/></svg></button></div><p class="modal-subtitle">O ID é gerado pelo banco. Informe o SKU e a unidade de venda.</p><input type="hidden" id="productId"><div class="form-grid"><label class="full">Nome do produto<input id="fieldName" name="nome" maxlength="120" required placeholder="Ex.: Caderno pontilhado"></label><label>SKU<input id="fieldSku" name="sku" maxlength="40" required placeholder="Ex.: CAD-001"></label><label>Categoria<input id="fieldCategory" name="categoria" maxlength="80" required placeholder="Ex.: Papelaria"></label><label>Preço (R$)<input id="fieldPrice" name="preco" type="number" min="0" step="0.01" required placeholder="0,00"></label><label>Unidade de venda<input id="fieldUnit" name="unidade" maxlength="12" required value="UN" placeholder="Ex.: UN, KG"></label><label>Quantidade<input id="fieldQuantity" name="quantidade" type="number" min="0" step="1" required placeholder="0"></label><label>Estoque mínimo<input id="fieldMin" name="minimo" type="number" min="0" step="1" required placeholder="0"></label></div><div class="modal-actions"><button type="button" class="button button-light" id="cancelModal">Cancelar</button><button type="submit" class="button button-dark" id="saveButton">Salvar produto</button></div></form></dialog>
+  <dialog id="labelDialog" class="modal label-modal"><div class="modal-head"><div><div class="eyebrow">ETIQUETA</div><h2>Imprimir código de barras</h2></div><button class="icon-button" id="closeLabel" aria-label="Fechar">×</button></div><p class="modal-subtitle" id="labelProductName"></p><div class="label-preview"><strong id="labelPreviewName"></strong><img id="labelBarcode" alt="Código de barras"><span id="labelCode"></span><small id="labelSku"></small></div><label class="label-count">Quantidade de etiquetas<input id="labelQuantity" type="number" min="1" max="100" value="1"></label><div class="modal-actions"><button class="button button-light" id="cancelLabel">Cancelar</button><button class="button button-dark" id="printLabels">Imprimir etiquetas</button></div></dialog>
+  <dialog id="receiptDialog" class="modal receipt-modal"><div class="modal-head"><div><div class="eyebrow">VENDA FINALIZADA</div><h2>Comprovante do PDV</h2></div><button class="icon-button" id="closeReceipt" aria-label="Fechar">×</button></div><div id="receiptContent" class="receipt-content"></div><div class="modal-actions"><button class="button button-light" id="newSale">Nova venda</button><button class="button button-dark" id="printReceipt">Imprimir comprovante</button></div></dialog>
+  <dialog id="deleteDialog" class="modal confirm-modal"><div class="delete-icon"><svg><use href="#i-trash"/></svg></div><h2>Excluir produto?</h2><p id="deleteText">Esta ação não pode ser desfeita.</p><div class="modal-actions"><button type="button" class="button button-light" id="cancelDelete">Cancelar</button><button type="button" class="button button-danger" id="confirmDelete">Excluir produto</button></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
